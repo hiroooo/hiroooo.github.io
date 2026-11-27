@@ -1,360 +1,193 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>hiroooo apps | 個人開発 iOS アプリ</title>
-  <meta name="description" content="個人エンジニアが作る iOS アプリ一覧。毎週リリース目標の個人開発ファクトリ。">
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-    :root {
-      --bg: #F2F2F7;
-      --card: #FFFFFF;
-      --text: #1C1C1E;
-      --sub: #6C6C70;
-      --border: rgba(0,0,0,0.08);
-      --blue: #007AFF;
-      --radius: 16px;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ── Header ── */
-    .header {
-      padding: 64px 24px 40px;
-      text-align: center;
-    }
-    .header h1 {
-      font-size: clamp(28px, 5vw, 42px);
-      font-weight: 700;
-      letter-spacing: -0.03em;
-      color: var(--text);
-    }
-    .header h1 span { color: var(--blue); }
-    .header p {
-      margin-top: 10px;
-      font-size: 15px;
-      color: var(--sub);
-    }
-    .header .badge-row {
-      margin-top: 16px;
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .badge-count {
-      background: var(--blue);
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-    }
-    .badge-x {
-      background: #1C1C1E;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 4px 12px;
-      border-radius: 999px;
-      text-decoration: none;
-    }
-
-    /* ── Grid ── */
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto;
-      padding: 0 24px 80px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-    }
-    @media (max-width: 860px) {
-      .grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 560px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
-    /* ── Card ── */
-    .card {
-      background: var(--card);
-      border-radius: var(--radius);
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      border: 1px solid var(--border);
-      transition: box-shadow 0.2s, transform 0.2s;
-    }
-    .card:hover {
-      box-shadow: 0 8px 32px rgba(0,0,0,0.10);
-      transform: translateY(-2px);
-    }
-
-    .card-top {
-      display: flex;
-      align-items: flex-start;
-      gap: 14px;
-    }
-    .card-icon {
-      width: 64px;
-      height: 64px;
-      border-radius: 14px;
-      flex-shrink: 0;
-      background: #E5E5EA;
-    }
-    .card-meta { flex: 1; min-width: 0; }
-    .card-name {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.3;
-      letter-spacing: -0.02em;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .card-cat {
-      display: inline-block;
-      margin-top: 5px;
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-    }
-
-    .card-benefit {
-      font-size: 13px;
-      color: var(--sub);
-      line-height: 1.5;
-      flex: 1;
-    }
-
-    .card-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .card-price {
-      font-size: 12px;
-      color: var(--sub);
-    }
-    .btn-store {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: #1C1C1E;
-      color: #fff;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 7px 14px;
-      border-radius: 999px;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s;
-    }
-    .btn-store:hover { background: #3a3a3c; }
-    .btn-store svg { flex-shrink: 0; }
-
-    /* category colors */
-    .cat-productivity  { background: #E3F0FF; color: #007AFF; }
-    .cat-travel        { background: #FFF3E0; color: #FF9500; }
-    .cat-health        { background: #E6F9EE; color: #34C759; }
-    .cat-reference     { background: #EEE8FF; color: #5856D6; }
-    .cat-education     { background: #E5F8EC; color: #25A244; }
-    .cat-entertainment { background: #FFE8EE; color: #FF375F; }
-    .cat-lifestyle     { background: #E2F5FD; color: #32ADE6; }
-
-    /* ── Footer ── */
-    footer {
-      text-align: center;
-      padding: 24px;
-      font-size: 12px;
-      color: var(--sub);
-    }
-    footer a { color: var(--sub); text-decoration: none; }
-    footer a:hover { color: var(--blue); }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>hiroooo apps | 個人開発 iOS アプリ</title>
+<meta name="description" content="ひとりで企画・開発・運営している iOS アプリ 12 本の一覧。">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F6F5F1;--ink:#16161A;--sub:#55555C;--rule:#CFCDC6;--accent:#0B57C9}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.top{display:flex;justify-content:space-between;align-items:center;padding-top:12px;font-size:14px}
+.top .mark{font-weight:700;letter-spacing:-.01em;text-decoration:none;display:inline-flex;min-height:44px;align-items:center}
+.top nav{display:flex;gap:20px}
+.top nav a{display:inline-flex;min-height:44px;align-items:center;color:var(--sub);text-decoration:none}
+.top nav a:hover{color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.hero{padding:72px 0 56px}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--sub)}
+.hero h1{margin-top:20px;font-size:clamp(44px,9.2vw,112px);line-height:1.04;font-weight:800;letter-spacing:-.045em}
+.hero h1 .nw{white-space:nowrap}
+.hero h1 .num{font-feature-settings:"tnum";color:var(--accent)}
+.lede{margin-top:32px;max-width:36em;font-size:clamp(17px,2vw,21px);line-height:1.7;color:var(--ink)}
+.fields{margin-top:12px;font-size:15px;color:var(--sub);letter-spacing:.04em}
+.cta{margin-top:36px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center}
+.cta .main{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:var(--ink);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:4px}
+.cta .main:hover{background:#38383f}
+.cta .sub{font-size:14px;color:var(--sub)}
+.index{display:flex;flex-wrap:wrap;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule)}
+.index a{flex:1 1 0;min-width:160px;display:flex;justify-content:flex-start;gap:10px;align-items:center;min-height:48px;padding:0 4px;font-size:15px;font-weight:600;text-decoration:none}
+.index a:hover{color:var(--accent)}
+.index .n{font-size:13px;color:var(--sub);font-weight:500;font-feature-settings:"tnum"}
+.group{padding:72px 0 8px;display:grid;grid-template-columns:272px 1fr;gap:0 40px}
+.ghead{position:sticky;top:24px;align-self:start;display:flex;flex-direction:column;gap:6px;padding-top:16px;border-top:1px solid var(--ink)}
+.idx{font-size:13px;font-weight:600;color:var(--sub);letter-spacing:.08em;font-feature-settings:"tnum"}
+.ghead h2{font-size:clamp(24px,2.1vw,29px);line-height:1.2;font-weight:800;letter-spacing:-.03em}
+.cnt{font-size:13px;color:var(--sub)}
+.apps{list-style:none;border-top:1px solid var(--ink)}
+.app{display:grid;grid-template-columns:auto 1fr auto;gap:20px 24px;align-items:center;padding:24px 0;border-bottom:1px solid var(--rule)}
+.app:last-child{border-bottom:0}
+.icon{border-radius:22.37%;background:#E3E1DA;display:block;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.app:hover .icon{transform:scale(1.04)}
+.app h3{font-size:19px;line-height:1.3;font-weight:700;letter-spacing:-.02em}
+.desc{margin-top:6px;font-size:14px;line-height:1.7;color:var(--sub);max-width:34em}
+.price{margin-top:8px;font-size:13px;color:var(--ink);font-weight:600;font-feature-settings:"tnum"}
+.lead{padding:32px 0 36px;gap:20px 32px}
+.lead h3{font-size:clamp(26px,3.4vw,40px);line-height:1.15;font-weight:800;letter-spacing:-.04em}
+.lead .desc{font-size:16px;margin-top:10px}
+.links{display:flex;flex-direction:column;align-items:stretch;gap:2px;min-width:132px}
+.store{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 16px;border:1.5px solid var(--ink);border-radius:4px;font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap;transition:background .15s,color .15s}
+.store:hover{background:var(--ink);color:#fff}
+.lp{display:inline-flex;align-items:center;justify-content:center;min-height:36px;font-size:13px;color:var(--accent);text-decoration:underline;text-underline-offset:4px}
+.lp:hover{text-decoration-thickness:2px}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.foot{margin-top:96px;border-top:1px solid var(--ink);padding:20px 0 40px;display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;font-size:13px;color:var(--sub)}
+.foot a{display:inline-flex;min-height:32px;align-items:center;color:var(--sub)}
+.foot a:hover{color:var(--ink)}
+.js .reveal{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:860px){
+ .group{grid-template-columns:1fr;gap:0}
+ .ghead{position:static;flex-direction:row;align-items:baseline;gap:12px;margin-bottom:0;padding:14px 0 16px;border-top:1px solid var(--ink);border-bottom:0}
+ .apps{border-top:1px solid var(--rule)}
+}
+@media (max-width:560px){
+ .wrap{padding:0 20px}
+ .hero{padding:40px 0 40px}
+ .group{padding-top:56px}
+ .app{grid-template-columns:auto 1fr;gap:12px 16px;padding:20px 0;align-items:start}
+ .app .links{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:space-between;min-width:0;gap:12px}
+ .store{flex:1;min-height:44px}
+ .lp{min-height:44px;padding:0 12px}
+ .lead{align-items:start}
+ .lead .icon{width:72px;height:72px}
+ .index a{min-width:50%}
+}
+@media (prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ .js .reveal{opacity:1;transform:none;transition:none}
+ .icon{transition:none}.app:hover .icon{transform:none}
+}
+</style>
 </head>
 <body>
-
-<header class="header">
-  <h1><span>hiroooo</span> apps</h1>
-  <p>個人エンジニアによる iOS / Android アプリ開発</p>
-  <div class="badge-row">
-    <span class="badge-count">8 apps live</span>
-    <a class="badge-x" href="https://x.com/bocchistay" target="_blank" rel="noopener">X: @bocchistay</a>
-  </div>
+<div class="wrap">
+<div class="top"><a class="mark" href="./">hiroooo apps</a><nav aria-label="外部リンク"><a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a></nav></div>
+<header class="hero">
+<p class="eyebrow">INDIE iOS DEVELOPER</p>
+<h1>ひとりで作る、<br>iOS アプリ <span class="nw"><span class="num">12</span> 本。</span></h1>
+<p class="lede">企画・開発・運営まで、すべてひとりで行っています。</p>
+<p class="fields">旅行・学習・睡眠・集中・絵本・ゲーム</p>
 </header>
-
-<main class="grid">
-
-  <!-- Sublog -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bb/ed/08/bbed081d-13a6-694c-3b58-66d7dad131d3/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="Sublog icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">Sublog</div>
-        <span class="card-cat cat-productivity">生産性</span>
-      </div>
-    </div>
-    <p class="card-benefit">スクショ1枚でサブスク OCR 登録。Widget で残金と次の引落日を即把握。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (Pro あり)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/sublog/id6762537107" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- KireiLens -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/81/a8/78/81a8782b-9c84-9ea0-e1c7-73b6fb9449ff/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="KireiLens icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">KireiLens</div>
-        <span class="card-cat cat-travel">旅行</span>
-      </div>
-    </div>
-    <p class="card-benefit">日本のウォシュレットボタンを8言語に即翻訳。カメラで撮るだけ、オフライン完結。</p>
-    <div class="card-footer">
-      <span class="card-price">¥480 買切</span>
-      <a class="btn-store" href="https://apps.apple.com/us/app/kireilens/id6762537659" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- 集中カプセル -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/39/7b/20/397b20e2-6828-2e65-ed19-9b678d690963/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="集中カプセル icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">集中カプセル</div>
-        <span class="card-cat cat-productivity">生産性</span>
-      </div>
-    </div>
-    <p class="card-benefit">SNS を開く前に3秒の壁。気づいたら30分消えてた習慣を断ち切る Screen Time アプリ。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (Pro あり)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/%E9%9B%86%E4%B8%AD%E3%82%AB%E3%83%97%E3%82%BB%E3%83%AB/id6762497390" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- TabiPhrase -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/c6/7d/9e/c67d9e24-dbd1-59ce-6e5f-b1d1cb220fb9/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="TabiPhrase icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">TabiPhrase</div>
-        <span class="card-cat cat-travel">旅行</span>
-      </div>
-    </div>
-    <p class="card-benefit">旅行英会話フレーズ1,280 + 想定返答 + 20国マナーTips。電波なし・Wi-Fiなしで完全動作。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (Pro ¥1,000)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/id6772008357" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- 城ウォーク -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple221/v4/8c/99/76/8c99765a-01fb-c979-727c-8bfb4e6dbc13/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="城ウォーク icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">城ウォーク</div>
-        <span class="card-cat cat-lifestyle">ライフスタイル</span>
-      </div>
-    </div>
-    <p class="card-benefit">歩数で城が時代を越えて育つコレクションゲーム。広告ゼロ・ガチャなし。HealthKit 連携。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (サブスク / 買切あり)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/id6772928347" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- 絵で覚える英熟語300 -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/63/4c/e7634c69-6410-c1ba-586f-0a52c00bb6ab/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg" alt="絵で覚える英熟語300 icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">絵で覚える英熟語300</div>
-        <span class="card-cat cat-education">学習</span>
-      </div>
-    </div>
-    <p class="card-benefit">AI 挿絵300シーンで英熟語・多義語を記憶定着。TOEIC・英検・大学受験に対応。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (全解放 ¥900)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/id6767985403" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- 県民、あるある -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/bf/eb/61/bfeb61fe-f92c-3204-3f47-73176fcec00c/AppIcon-0-0-1x_U007emarketing-0-11-0-85-220.png/512x512bb.jpg" alt="県民あるある icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">県民、あるある</div>
-        <span class="card-cat cat-entertainment">エンタメ</span>
-      </div>
-    </div>
-    <p class="card-benefit">47都道府県 約2,000件のあるあるネタをスワイプ。旅行・出張・地元トーク用の話題源。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (Pro ¥300)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/id6766053074" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
-  <!-- 音凪 -->
-  <div class="card">
-    <div class="card-top">
-      <img class="card-icon" src="https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/5e/19/27/5e19275b-b456-353e-2612-eff35e08e4b9/AppIcon-0-0-1x_U007ephone-0-1-85-220.png/512x512bb.jpg" alt="音凪 icon" loading="lazy">
-      <div class="card-meta">
-        <div class="card-name">音凪 (Otonagi)</div>
-        <span class="card-cat cat-health">健康 / 睡眠</span>
-      </div>
-    </div>
-    <p class="card-benefit">28トラックを自由に重ねて再生する環境音アプリ。サブスクなし・広告なし・買切。</p>
-    <div class="card-footer">
-      <span class="card-price">無料 (買切 ¥600)</span>
-      <a class="btn-store" href="https://apps.apple.com/jp/app/id6766044501" target="_blank" rel="noopener">
-        <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>
-        App Store
-      </a>
-    </div>
-  </div>
-
+<nav class="index" aria-label="分野">
+<a href="#travel">旅行<span class="n">4</span></a>
+<a href="#learn">学習<span class="n">3</span></a>
+<a href="#calm">睡眠・集中・暮らし<span class="n">3</span></a>
+<a href="#play">絵本・ゲーム<span class="n">2</span></a>
+</nav>
+<main>
+<section class="group" id="travel" aria-labelledby="h-travel">
+<header class="ghead reveal"><span class="idx">01</span><h2 id="h-travel">旅行</h2><span class="cnt">4 apps</span></header>
+<ul class="apps">
+<li class="app lead reveal">
+<img class="icon" src="icons/tabikorea.jpg" alt="TabiKorea icon" width="88" height="88" loading="lazy">
+<div class="body"><h3>TabiKorea</h3><p class="desc">ハングルとカナ読みつきの韓国旅行フレーズ350収録。通信なしで使え、画面を見せて伝えられます。</p><p class="price">無料／買い切り ¥600</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6836138585" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/tabikorea/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/tabithai.jpg" alt="TabiThai icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>TabiThai</h3><p class="desc">タイ語の文字とカナ読みつきの旅行フレーズ350収録。通信なしで使え、画面を見せて伝えられます。</p><p class="price">無料／買い切り ¥600</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6835740967" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/tabithai/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/tabiphrase.jpg" alt="TabiPhrase icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>TabiPhrase</h3><p class="desc">8シーン320フレーズの旅行会話を、英語など4言語でオフライン収録。相手の返答つきです。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772008357" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/tabiphrase/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/kireilens.jpg" alt="KireiLens icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>KireiLens</h3><p class="desc">トイレの操作パネルをカメラで撮ると、各ボタンを8言語で解説。画像の処理は端末内で完結します。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762537659" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/kireilens/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+</ul>
+</section>
+<section class="group" id="learn" aria-labelledby="h-learn">
+<header class="ghead reveal"><span class="idx">02</span><h2 id="h-learn">学習</h2><span class="cnt">3 apps</span></header>
+<ul class="apps">
+<li class="app lead reveal">
+<img class="icon" src="icons/nihonshi-nengo-image.jpg" alt="日本史年号150 icon" width="88" height="88" loading="lazy">
+<div class="body"><h3>日本史年号150</h3><p class="desc">日本史の年号150件を、出来事の挿絵と語呂合わせで確認できる学習アプリ。広告は表示されません。</p><p class="price">無料／買い切り ¥600</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6818533560" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/nihonshi-nengo-image/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/yoji-jukugo-image.jpg" alt="四字熟語100 icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>四字熟語100</h3><p class="desc">四字熟語100語を、1語1枚の挿絵と意味・例文で覚える学習アプリ。広告は表示されません。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6815926622" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/yoji-jukugo-image/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/eitango-image.jpg" alt="英熟語300 icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>英熟語300</h3><p class="desc">英熟語・多義語300シーンをAI生成の挿絵で覚える学習アプリ。広告なし、サブスクなしです。</p><p class="price">無料／買い切り ¥900</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6767985403" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/eitango-image/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+</ul>
+</section>
+<section class="group" id="calm" aria-labelledby="h-calm">
+<header class="ghead reveal"><span class="idx">03</span><h2 id="h-calm">睡眠・集中・暮らし</h2><span class="cnt">3 apps</span></header>
+<ul class="apps">
+<li class="app lead reveal">
+<img class="icon" src="icons/otonagi.jpg" alt="音凪 icon" width="88" height="88" loading="lazy">
+<div class="body"><h3>音凪</h3><p class="desc">環境音・BGM・ASMR 全128音源を重ねて再生できる音源アプリ。スリープタイマーつきです。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766044501" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/otonagi/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/shuchu-capsule.jpg" alt="集中カプセル icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>集中カプセル</h3><p class="desc">選んだアプリを開く前に3秒立ち止まる時間をつくる、SNS・動画の見すぎ対策アプリです。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762497390" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/shuchu-capsule/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/kenmin-aruaru.jpg" alt="県民あるある icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>県民あるある</h3><p class="desc">47都道府県のご当地あるあるネタを約1,600件収録。2県分は無料で試せて、買い切りで全県が読めます。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766053074" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/kenmin-aruaru/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+</ul>
+</section>
+<section class="group" id="play" aria-labelledby="h-play">
+<header class="ghead reveal"><span class="idx">04</span><h2 id="h-play">絵本・ゲーム</h2><span class="cnt">2 apps</span></header>
+<ul class="apps">
+<li class="app lead reveal">
+<img class="icon" src="icons/yomikikase.jpg" alt="ぴーちくとぱーちく icon" width="88" height="88" loading="lazy">
+<div class="body"><h3>ぴーちくとぱーちく</h3><p class="desc">創作絵本50冊を音声の読み上げで楽しめる、おやすみ前の読み聞かせアプリ。広告なしです。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6779433300" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/yomikikase/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+<li class="app reveal">
+<img class="icon" src="icons/shirowalk.jpg" alt="城ウォーク icon" width="56" height="56" loading="lazy">
+<div class="body"><h3>城ウォーク</h3><p class="desc">毎日の歩数で城が育つ、全国47城のコレクション型歩数ゲーム。広告なし、ガチャなしです。</p><p class="price">無料（アプリ内課金あり）</p></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772928347" target="_blank" rel="noopener"><svg width="13" height="13" aria-hidden="true" viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a><a class="lp" href="https://hiroooo.github.io/shirowalk/" target="_blank" rel="noopener">くわしく</a></div>
+</li>
+</ul>
+</section>
 </main>
-
-<footer>
-  <p>© 2026 hiroooo &nbsp;·&nbsp; <a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a> &nbsp;·&nbsp; <a href="https://x.com/bocchistay" target="_blank" rel="noopener">@bocchistay</a></p>
-</footer>
-
+<footer class="foot"><span>© 2026 hiroooo</span><span><a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a></span></footer>
+</div>
+<script>(function(){
+var d=document.documentElement;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window))return;
+d.classList.add("js");
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{rootMargin:"0px 0px -8% 0px"});
+document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
+})();</script>
 </body>
 </html>
