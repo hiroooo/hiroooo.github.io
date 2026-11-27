@@ -3,244 +3,203 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>hiroooo apps | ひとりで作る、ちいさなアプリ工房</title>
+<meta name="theme-color" content="#0E0F12">
+<title>hiroooo apps | ひとりで作った iOS アプリ 12 本</title>
 <meta name="description" content="ひとりで企画・開発・運営している iOS アプリ 12 本の一覧。">
-<meta property="og:title" content="hiroooo apps | ひとりで作る、ちいさなアプリ工房">
+<meta property="og:title" content="hiroooo apps | ひとりで作った iOS アプリ 12 本">
 <meta property="og:description" content="ひとりで企画・開発・運営している iOS アプリ 12 本の一覧。">
 <meta property="og:image" content="https://hiroooo.github.io/img/hero.webp">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{--bg:#F9F9F7;--ink:#1B1B1F;--sub:#55555C;--body:#3E3E44;--blue:#2F5BEA;--yellow:#F2B632}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--ink);font-family:Inter,"Hiragino Sans","Hiragino Kaku Gothic ProN","Noto Sans JP",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:var(--ink)}a:hover{color:var(--blue)}
+:root{--bg:#0E0F12;--ink:#F2F2F0;--sub:#A1A1AA;--body:#C8C8CE;--rule:#2A2B31;--moon:#F2B632}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:var(--ink)}a:hover{color:var(--moon)}
 img{display:block}
-.nw{white-space:nowrap}
-.maru{font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif}
-.wrap{max-width:1200px;margin:0 auto;padding:0 28px}
+.en{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.wrap{max-width:1280px;margin:0 auto;padding:0 32px;position:relative}
+.sky{position:absolute;inset:0 0 auto 0;height:1100px;pointer-events:none;overflow:hidden}
+.sky i{position:absolute;width:var(--s);height:var(--s);border-radius:50%;background:var(--ink);opacity:.5;animation:twinkle 3.4s ease-in-out infinite;animation-delay:var(--d)}
 .top{display:flex;justify-content:space-between;align-items:center;height:72px}
-.top .mark{min-height:44px;display:inline-flex;align-items:center;font-weight:800;font-size:17px;text-decoration:none;letter-spacing:-.02em}
-.top .mark span{color:var(--blue)}
-.top nav{display:flex;gap:8px}.top nav a{font-size:14px;text-decoration:none;min-height:44px;padding:0 10px;display:inline-flex;align-items:center;background:linear-gradient(var(--ink),var(--ink)) 10px calc(100% - 10px)/0 2px no-repeat;transition:background-size .25s}.top nav a:hover{background-size:calc(100% - 20px) 2px}
-.hero{display:flex;flex-wrap:wrap;align-items:center;gap:40px;padding:48px 0 72px}
-.hero .copy{flex:1.15 1 480px;min-width:0}
-.eyebrow{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--sub);margin-bottom:18px}
-h1{font-size:clamp(32px,4vw,56px);font-weight:900;line-height:1.2;letter-spacing:-.01em}
-.count{display:flex;align-items:baseline;gap:12px;margin-top:36px;text-decoration:none;color:var(--ink);width:max-content;max-width:100%}.count:hover{color:var(--ink)}.count .num{transition:transform .3s cubic-bezier(.3,1.6,.5,1)}.count:hover .num{transform:translateY(-4px) rotate(-3deg)}.count.pop .num{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
-.count .num{font-family:Inter,sans-serif;font-size:clamp(80px,9vw,112px);line-height:.9;font-weight:800;color:var(--blue);letter-spacing:-.05em;min-width:1.2em;text-align:right;font-variant-numeric:tabular-nums}
-.count .unit{font-size:26px;font-weight:700}
-.lede{text-wrap:pretty;margin-top:28px;font-size:16px;line-height:1.95;color:var(--body);max-width:32em}
-.cta{display:inline-flex;align-items:center;gap:10px;margin-top:32px;min-height:52px;padding:0 26px;background:var(--ink);color:var(--bg);border-radius:999px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .15s}
-.cta:hover{color:var(--bg);transform:translateY(-2px)}.acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;margin-top:32px}.acts .cta{margin-top:0}.ghost{font-size:15px;font-weight:700;min-height:52px;display:inline-flex;align-items:center;text-underline-offset:5px}
-.art{flex:1 1 420px;min-width:0;position:relative}
-.art .main{width:100%;height:auto;animation:bob 6s ease-in-out infinite}
-.art .fl{position:absolute;animation:floaty 5s ease-in-out infinite;transform:rotate(var(--r))}
-.strip{border-top:2px solid var(--ink);border-bottom:2px solid var(--ink);overflow:hidden;background:var(--yellow)}
-.strip ul{display:flex;width:max-content;list-style:none;animation:marquee 40s linear infinite}
-.strip:hover ul{animation-play-state:paused}
-.strip li{display:flex;align-items:center;gap:14px;padding:14px 28px;border-right:2px solid var(--ink);flex:none}
-.strip li img{width:48px;height:48px;object-fit:contain}
-.strip li span{font-family:Inter,"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;font-weight:900;font-size:20px;white-space:nowrap}
-#apps{padding:96px 0 120px}
-.head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:24px}
-.head h2{font-size:36px;font-weight:900}
-.head span{font-size:14px;color:var(--sub)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));column-gap:48px;row-gap:24px;padding-top:32px}
-.next{position:relative;padding:36px 0 28px;color:var(--sub)}
-.next::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink)}
-.next .no{position:absolute;top:8px;left:0;font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sub)}
-.next-in{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-.next-in img{width:min(260px,60%);height:auto;opacity:.9}
-.next-in p{font-size:22px;font-weight:900;line-height:1.5;color:var(--ink)}
-@media (min-width:1100px){.next{grid-column:span 2}}
-.item{position:relative;display:flex;flex-direction:column;gap:14px;padding:36px 0 28px}
-.item::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--ink);transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.2,.8,.2,1) calc(var(--d,0s) + .05s)}
-.item.in::before{transform:none}
-.item .no{position:absolute;top:8px;left:0;font-family:Inter,sans-serif;font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--sub)}
-.item.in .st{animation:stamp .65s cubic-bezier(.3,1.5,.5,1) calc(var(--d,0s) + .25s) backwards}
-.item .st{position:absolute;top:-32px;right:4px;width:66px;height:66px;object-fit:contain;transform:rotate(var(--r))}
-.item.in:hover .st{animation:wiggle .6s ease-in-out}
-.item .ic{width:72px;height:72px;border-radius:16px;outline:1px solid rgba(0,0,0,.08);outline-offset:-1px;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
-.item:hover .ic{transform:rotate(-6deg) scale(1.08)}
-.item .hd{display:flex;align-items:center;gap:18px;margin-top:10px}
-.item .ic{flex:none}
-.item h3{font-family:Inter,"Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans",sans-serif;font-size:24px;font-weight:800;line-height:1.3;letter-spacing:.01em;font-synthesis:none}
-.item .meta{margin-top:6px;font-size:13px;color:var(--sub)}
-.item .meta span{white-space:nowrap}
-.fresh{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));padding-top:44px;row-gap:40px}
-.fresh .item .ic{width:104px;height:104px;border-radius:22px}
-.fresh .item h3{font-size:clamp(26px,3vw,34px)}
-.fresh .item .desc{font-size:16px}
-.fresh .item .st{width:96px;height:96px;top:-48px}
-.rest{padding-top:56px}
-.tier{font-size:13px;font-weight:700;letter-spacing:.12em;color:var(--sub);margin-top:36px}
-.tier b{color:var(--ink)}
-.item .desc{font-size:15px;line-height:1.85;color:var(--body)}
-.links{display:flex;gap:10px;margin-top:auto}
-.links a{min-height:48px;display:inline-flex;align-items:center;justify-content:center;padding:0 18px;font-size:15px;font-weight:700;text-decoration:none;border:2px solid var(--ink);border-radius:8px;transition:transform .15s,background .15s,color .15s}
-.links a:active{transform:scale(.96)}
-.links .store{background:var(--ink);color:var(--bg)}
-.links .store:hover{background:var(--blue);border-color:var(--blue);color:#fff;transform:translateY(-2px)}
-.links .lp{color:var(--ink);background:transparent}
-.links .lp:hover{background:var(--yellow);color:var(--ink);transform:translateY(-2px)}
-.foot{border-top:2px solid var(--ink)}
-.foot .wrap{padding-top:36px;padding-bottom:56px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
-.foot .sign{display:flex;align-items:center;gap:14px;font-weight:700;font-size:16px}
-.foot .sign img{width:56px;transform:rotate(-6deg)}
-.foot .small{display:flex;gap:20px;font-size:13px;color:var(--sub)}
-.foot .small a{color:var(--sub);min-height:44px;display:inline-flex;align-items:center}
-.reveal{opacity:0;transform:translateY(28px)}
-.reveal.in{opacity:1;transform:none;transition:opacity .7s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .7s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
+.top .mark{font-weight:700;font-size:17px;text-decoration:none}
+.top .mark span{color:#8A8A94}
+.top a.gh{font-size:14px;text-decoration:none;color:#B4B4BC;min-height:44px;display:inline-flex;align-items:center}
+.hero{padding:96px 0 40px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:32px 48px}
+.hero .copy{flex:1 1 620px;min-width:0;position:relative}
+.moon{position:absolute;width:clamp(64px,7vw,104px);left:min(66vw,760px);top:-84px;animation:drift 9s ease-in-out infinite}
+h1{font-size:clamp(40px,6.2vw,88px);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+h1 .num{color:var(--moon);display:inline-block;min-width:1.15em;text-align:right;font-variant-numeric:tabular-nums}
+.lede{flex:0 1 380px;font-size:16px;line-height:1.95;color:#B4B4BC;text-wrap:pretty}
+.lede a{display:inline-flex;align-items:center;min-height:44px;margin-top:12px;font-weight:700;color:var(--ink);text-decoration:none;border-bottom:2px solid var(--moon)}
+.beltclip{overflow:hidden;padding:72px 0 128px}
+.belt{transform:rotate(-4deg);margin:0 -80px;display:flex;flex-direction:column;gap:24px}
+.belt:hover .row{animation-play-state:paused}
+.row{display:flex;gap:24px;width:max-content}
+.row img{width:200px;height:auto;aspect-ratio:420/913;border-radius:24px;border:1px solid var(--rule);flex:none;transition:transform .3s}
+.row img:hover{transform:scale(1.04) rotate(1deg)}
+.row.l{animation:left 70s linear infinite}
+.row.r{animation:right 80s linear infinite}
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px;border-top:1px solid var(--rule);padding-top:24px;margin-bottom:56px}
+.sec-head h2{font-size:30px;font-weight:900}
+.sec-head span{font-size:13px;color:var(--sub)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:80px 32px;padding-bottom:136px}
+.card{position:relative;display:flex;flex-direction:column;gap:18px}
+.shot{display:block;border-radius:28px;outline-offset:6px}
+.shot img{width:100%;height:auto;aspect-ratio:420/913;border-radius:28px;border:1px solid var(--rule);background:#1A1B20;transition:transform .35s cubic-bezier(.2,.9,.3,1.2)}
+.card:hover .shot img{transform:translateY(-10px) rotate(-1.5deg)}
+.card .st{position:absolute;width:84px;right:-14px;bottom:-24px;pointer-events:none;transform:rotate(var(--r))}
+.card .stwrap{position:relative}
+.hd{display:flex;gap:14px;align-items:center;margin-top:10px}
+.ic{width:48px;height:48px;border-radius:11px;flex:none}
+.hd h3{font-size:18px;font-weight:700}
+.meta{margin-top:4px;font-size:12.5px;color:var(--sub)}
+.meta span{white-space:nowrap}
+.desc{font-size:14px;line-height:1.8;color:var(--body)}
+.links{display:flex;gap:24px;border-top:1px solid var(--rule)}
+.links a{min-height:44px;display:inline-flex;align-items:center;font-size:14px;text-decoration:none}
+.links .store{font-weight:700}
+.links .lp{color:var(--sub)}
+.foot{border-top:1px solid var(--rule)}
+.foot .wrap{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-top:32px;padding-bottom:56px;font-size:13px;color:var(--sub)}
+.foot .bye{display:inline-flex;align-items:center;gap:12px}
+.foot .bye img{width:44px;animation:drift 7s ease-in-out infinite}
+.foot a{color:var(--sub)}
+.reveal{opacity:0;transform:translateY(32px)}
+.reveal.in{opacity:1;transform:none;transition:opacity .8s cubic-bezier(.2,.8,.2,1) var(--d,0s),transform .8s cubic-bezier(.2,.8,.2,1) var(--d,0s)}
 .no-js .reveal{opacity:1;transform:none}
-@keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-12px) rotate(calc(var(--r) + 4deg))}}
-@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-3deg)}100%{transform:scale(1)}}
-@keyframes stamp{0%{opacity:0;transform:translateY(-30px) rotate(calc(var(--r) - 25deg)) scale(1.7)}60%{opacity:1;transform:rotate(var(--r)) scale(.92)}100%{transform:rotate(var(--r)) scale(1)}}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
-@keyframes marquee{to{transform:translateX(-50%)}}
-@keyframes wiggle{0%,100%{transform:rotate(var(--r)) scale(1)}25%{transform:rotate(calc(var(--r) - 10deg)) scale(1.12)}75%{transform:rotate(calc(var(--r) + 10deg)) scale(1.12)}}
-@media (max-width:560px){.links a{flex:1}.fresh .item .ic{width:84px;height:84px;border-radius:18px}.fresh .item .st{width:80px;height:80px;top:-40px}.acts{gap:0 24px}.rest{padding-top:40px}.nw{white-space:normal}.item{padding-top:28px}.item .ic{width:60px;height:60px;border-radius:13px}.item .hd{gap:14px}.item h3{font-size:21px}.hero{padding-top:24px}.item .st{width:56px;height:56px;top:-28px}.head h2{font-size:28px}}
+.card:hover .st{animation:wiggle .6s ease-in-out}
+@keyframes left{to{transform:translateX(-50%)}}
+@keyframes right{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes twinkle{0%,100%{opacity:.15}50%{opacity:.9}}
+@keyframes drift{0%,100%{transform:translateY(0) rotate(8deg)}50%{transform:translateY(-10px) rotate(14deg)}}
+@keyframes wiggle{0%,100%{transform:rotate(var(--r))}30%{transform:rotate(calc(var(--r) - 12deg)) scale(1.15)}70%{transform:rotate(calc(var(--r) + 10deg)) scale(1.15)}}
+@media (max-width:640px){.wrap{padding:0 20px}.hero{padding-top:72px}.moon{top:-64px;left:auto;right:0}.beltclip{padding:48px 0 96px}.belt{margin:0 -60px;gap:16px}.row{gap:16px}.row img{width:132px;border-radius:18px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:48px 16px}.card{gap:12px}.shot,.shot img{border-radius:18px}.card .st{width:52px;right:-8px;bottom:-14px}.hd{gap:10px;margin-top:6px}.ic{width:36px;height:36px;border-radius:8px}.hd h3{font-size:15px}.meta{font-size:11px}.desc{font-size:12.5px;line-height:1.7}.links{flex-direction:column;gap:0}.links a{font-size:13px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 </style>
 </head>
 <body class="no-js">
+<div class="sky" aria-hidden="true"><i style="left:11%;top:7%;--s:2px;--d:0.00s"></i><i style="left:48%;top:60%;--s:3px;--d:-0.45s"></i><i style="left:85%;top:17%;--s:4px;--d:-0.90s"></i><i style="left:22%;top:70%;--s:2px;--d:-1.35s"></i><i style="left:59%;top:27%;--s:3px;--d:-1.80s"></i><i style="left:96%;top:80%;--s:4px;--d:-2.25s"></i><i style="left:33%;top:37%;--s:2px;--d:-2.70s"></i><i style="left:70%;top:90%;--s:3px;--d:0.00s"></i><i style="left:7%;top:47%;--s:4px;--d:-0.45s"></i><i style="left:44%;top:4%;--s:2px;--d:-0.90s"></i><i style="left:81%;top:57%;--s:3px;--d:-1.35s"></i><i style="left:18%;top:14%;--s:4px;--d:-1.80s"></i><i style="left:55%;top:67%;--s:2px;--d:-2.25s"></i><i style="left:92%;top:24%;--s:3px;--d:-2.70s"></i><i style="left:29%;top:77%;--s:4px;--d:0.00s"></i><i style="left:66%;top:34%;--s:2px;--d:-0.45s"></i><i style="left:3%;top:87%;--s:3px;--d:-0.90s"></i><i style="left:40%;top:44%;--s:4px;--d:-1.35s"></i><i style="left:77%;top:1%;--s:2px;--d:-1.80s"></i><i style="left:14%;top:54%;--s:3px;--d:-2.25s"></i><i style="left:51%;top:11%;--s:4px;--d:-2.70s"></i><i style="left:88%;top:64%;--s:2px;--d:0.00s"></i><i style="left:25%;top:21%;--s:3px;--d:-0.45s"></i><i style="left:62%;top:74%;--s:4px;--d:-0.90s"></i><i style="left:99%;top:31%;--s:2px;--d:-1.35s"></i><i style="left:36%;top:84%;--s:3px;--d:-1.80s"></i><i style="left:73%;top:41%;--s:4px;--d:-2.25s"></i><i style="left:10%;top:94%;--s:2px;--d:-2.70s"></i><i style="left:47%;top:51%;--s:3px;--d:0.00s"></i><i style="left:84%;top:8%;--s:4px;--d:-0.45s"></i><i style="left:21%;top:61%;--s:2px;--d:-0.90s"></i><i style="left:58%;top:18%;--s:3px;--d:-1.35s"></i><i style="left:95%;top:71%;--s:4px;--d:-1.80s"></i><i style="left:32%;top:28%;--s:2px;--d:-2.25s"></i><i style="left:69%;top:81%;--s:3px;--d:-2.70s"></i><i style="left:6%;top:38%;--s:4px;--d:0.00s"></i></div>
 <div class="wrap">
-<header class="top"><a class="mark" href="./">hiroooo<span>.</span></a><nav aria-label="ページ内・外部リンク"><a href="#apps">アプリ</a><a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a></nav></header>
+<header class="top"><a class="mark en" href="./">hiroooo<span> apps</span></a><a class="gh" href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a></header>
 <section class="hero">
 <div class="copy">
-<p class="eyebrow">INDIE iOS APP WORKSHOP</p>
-<h1 class="maru">ひとりで作る、<br><span class="nw">ちいさなアプリ工房。</span></h1>
-<a class="count" href="#apps" aria-label="12本、公開中。アプリ一覧へ"><span class="num" id="count">12</span><span class="unit maru">本、公開中。</span></a>
-<p class="lede">旅先のトイレ、寝る前のスマホ、覚えにくい年号。身のまわりの「ちょっと困った」を、企画から運営までひとりで小さなアプリにしています。</p>
-<div class="acts"><a class="cta" href="#apps">アプリを見る ↓</a><a class="ghost" href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub を見る</a></div>
+<img class="moon" src="img/st-otonagi.webp" alt="" aria-hidden="true">
+<h1>ひとりで作った、<br>iOS アプリ <span class="num en" id="count">12</span> 本。</h1>
 </div>
-<div class="art" aria-hidden="true">
-<img class="main" src="img/hero.webp" alt="" width="1400" height="933">
-<img class="fl" src="img/st-shuchu-capsule.webp" alt="" style="width:18%;left:-2%;bottom:8%;--r:-14deg;animation-delay:-1s">
-<img class="fl" src="img/st-tabithai.webp" alt="" style="width:19%;left:6%;top:4%;--r:8deg;animation-delay:-2.5s">
-<img class="fl" src="img/st-tabikorea.webp" alt="" style="width:14%;right:-2%;bottom:30%;--r:12deg;animation-delay:-3.8s">
-</div>
+<p class="lede">企画から開発、ストアでの運営まで、ひとりで。流れている画面は、どれも App Store で公開中のものです。<br><a href="#apps">ぜんぶの画面を見る ↓</a></p>
 </section>
 </div>
-<div class="strip" aria-hidden="true"><ul><li><img src="img/st-tabikorea.webp" alt="" width="48" height="48"><span>TabiKorea</span></li><li><img src="img/st-tabithai.webp" alt="" width="48" height="48"><span>TabiThai</span></li><li><img src="img/st-nihonshi-nengo-image.webp" alt="" width="48" height="48"><span>日本史年号150</span></li><li><img src="img/st-yoji-jukugo-image.webp" alt="" width="48" height="48"><span>四字熟語100</span></li><li><img src="img/st-yomikikase.webp" alt="" width="48" height="48"><span>ぴーちくとぱーちく</span></li><li><img src="img/st-shirowalk.webp" alt="" width="48" height="48"><span>城ウォーク</span></li><li><img src="img/st-tabiphrase.webp" alt="" width="48" height="48"><span>TabiPhrase</span></li><li><img src="img/st-eitango-image.webp" alt="" width="48" height="48"><span>英熟語300</span></li><li><img src="img/st-otonagi.webp" alt="" width="48" height="48"><span>音凪</span></li><li><img src="img/st-kenmin-aruaru.webp" alt="" width="48" height="48"><span>県民あるある</span></li><li><img src="img/st-shuchu-capsule.webp" alt="" width="48" height="48"><span>集中カプセル</span></li><li><img src="img/st-kireilens.webp" alt="" width="48" height="48"><span>KireiLens</span></li><li><img src="img/st-tabikorea.webp" alt="" width="48" height="48"><span>TabiKorea</span></li><li><img src="img/st-tabithai.webp" alt="" width="48" height="48"><span>TabiThai</span></li><li><img src="img/st-nihonshi-nengo-image.webp" alt="" width="48" height="48"><span>日本史年号150</span></li><li><img src="img/st-yoji-jukugo-image.webp" alt="" width="48" height="48"><span>四字熟語100</span></li><li><img src="img/st-yomikikase.webp" alt="" width="48" height="48"><span>ぴーちくとぱーちく</span></li><li><img src="img/st-shirowalk.webp" alt="" width="48" height="48"><span>城ウォーク</span></li><li><img src="img/st-tabiphrase.webp" alt="" width="48" height="48"><span>TabiPhrase</span></li><li><img src="img/st-eitango-image.webp" alt="" width="48" height="48"><span>英熟語300</span></li><li><img src="img/st-otonagi.webp" alt="" width="48" height="48"><span>音凪</span></li><li><img src="img/st-kenmin-aruaru.webp" alt="" width="48" height="48"><span>県民あるある</span></li><li><img src="img/st-shuchu-capsule.webp" alt="" width="48" height="48"><span>集中カプセル</span></li><li><img src="img/st-kireilens.webp" alt="" width="48" height="48"><span>KireiLens</span></li></ul></div>
+<div class="beltclip"><div class="belt" aria-hidden="true">
+<div class="row l"><img src="img/ss-tabikorea.webp" alt="" width="420" height="913"><img src="img/ss-tabithai.webp" alt="" width="420" height="913"><img src="img/ss-nihonshi-nengo-image.webp" alt="" width="420" height="913"><img src="img/ss-yoji-jukugo-image.webp" alt="" width="420" height="913"><img src="img/ss-yomikikase.webp" alt="" width="420" height="913"><img src="img/ss-shirowalk.webp" alt="" width="420" height="913"><img src="img/ss-tabiphrase.webp" alt="" width="420" height="913"><img src="img/ss-eitango-image.webp" alt="" width="420" height="913"><img src="img/ss-otonagi.webp" alt="" width="420" height="913"><img src="img/ss-kenmin-aruaru.webp" alt="" width="420" height="913"><img src="img/ss-shuchu-capsule.webp" alt="" width="420" height="913"><img src="img/ss-kireilens.webp" alt="" width="420" height="913"><img src="img/ss-tabikorea.webp" alt="" width="420" height="913"><img src="img/ss-tabithai.webp" alt="" width="420" height="913"><img src="img/ss-nihonshi-nengo-image.webp" alt="" width="420" height="913"><img src="img/ss-yoji-jukugo-image.webp" alt="" width="420" height="913"><img src="img/ss-yomikikase.webp" alt="" width="420" height="913"><img src="img/ss-shirowalk.webp" alt="" width="420" height="913"><img src="img/ss-tabiphrase.webp" alt="" width="420" height="913"><img src="img/ss-eitango-image.webp" alt="" width="420" height="913"><img src="img/ss-otonagi.webp" alt="" width="420" height="913"><img src="img/ss-kenmin-aruaru.webp" alt="" width="420" height="913"><img src="img/ss-shuchu-capsule.webp" alt="" width="420" height="913"><img src="img/ss-kireilens.webp" alt="" width="420" height="913"></div>
+<div class="row r"><img src="img/ss-kireilens.webp" alt="" width="420" height="913"><img src="img/ss-shuchu-capsule.webp" alt="" width="420" height="913"><img src="img/ss-kenmin-aruaru.webp" alt="" width="420" height="913"><img src="img/ss-otonagi.webp" alt="" width="420" height="913"><img src="img/ss-eitango-image.webp" alt="" width="420" height="913"><img src="img/ss-tabiphrase.webp" alt="" width="420" height="913"><img src="img/ss-shirowalk.webp" alt="" width="420" height="913"><img src="img/ss-yomikikase.webp" alt="" width="420" height="913"><img src="img/ss-yoji-jukugo-image.webp" alt="" width="420" height="913"><img src="img/ss-nihonshi-nengo-image.webp" alt="" width="420" height="913"><img src="img/ss-tabithai.webp" alt="" width="420" height="913"><img src="img/ss-tabikorea.webp" alt="" width="420" height="913"><img src="img/ss-kireilens.webp" alt="" width="420" height="913"><img src="img/ss-shuchu-capsule.webp" alt="" width="420" height="913"><img src="img/ss-kenmin-aruaru.webp" alt="" width="420" height="913"><img src="img/ss-otonagi.webp" alt="" width="420" height="913"><img src="img/ss-eitango-image.webp" alt="" width="420" height="913"><img src="img/ss-tabiphrase.webp" alt="" width="420" height="913"><img src="img/ss-shirowalk.webp" alt="" width="420" height="913"><img src="img/ss-yomikikase.webp" alt="" width="420" height="913"><img src="img/ss-yoji-jukugo-image.webp" alt="" width="420" height="913"><img src="img/ss-nihonshi-nengo-image.webp" alt="" width="420" height="913"><img src="img/ss-tabithai.webp" alt="" width="420" height="913"><img src="img/ss-tabikorea.webp" alt="" width="420" height="913"></div>
+</div></div>
 <div class="wrap">
-<section id="apps">
-<div class="head"><h2 class="maru">工房のアプリたち</h2><span>新しい順・すべて iPhone 向け</span></div>
-<p class="tier"><b>いちばん新しい</b> ・ 2026.11</p>
-<div class="grid fresh">
-<article class="item reveal" style="--r:-8deg;--d:0.05s"><span class="no" aria-hidden="true">No.01</span>
-<img class="st" src="img/st-tabikorea.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/tabikorea.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>TabiKorea</h3><p class="meta"><span>旅行</span> ・ <span>2026.11</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
+<div class="sec-head" id="apps"><h2>ぜんぶの画面</h2><span>新しい順・すべて iPhone 向け</span></div>
+<section class="grid">
+<article class="card reveal" style="--r:-8deg;--d:0.00s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6836138585" target="_blank" rel="noopener" aria-label="TabiKorea を App Store で見る"><img src="img/ss-tabikorea.webp" alt="TabiKorea の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-tabikorea.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/tabikorea.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>TabiKorea</h3><p class="meta"><span>旅行</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
 <p class="desc">ハングルとカナ読みつきの韓国旅行フレーズ350収録。通信なしで使え、画面を見せて伝えられます。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6836138585" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/tabikorea/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6836138585" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/tabikorea/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:6deg;--d:0.15s"><span class="no" aria-hidden="true">No.02</span>
-<img class="st" src="img/st-tabithai.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/tabithai.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>TabiThai</h3><p class="meta"><span>旅行</span> ・ <span>2026.11</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
+<article class="card reveal" style="--r:6deg;--d:0.08s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6835740967" target="_blank" rel="noopener" aria-label="TabiThai を App Store で見る"><img src="img/ss-tabithai.webp" alt="TabiThai の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-tabithai.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/tabithai.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>TabiThai</h3><p class="meta"><span>旅行</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
 <p class="desc">タイ語の文字とカナ読みつきの旅行フレーズ350収録。通信なしで使え、画面を見せて伝えられます。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6835740967" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/tabithai/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6835740967" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/tabithai/">くわしく</a></div>
 </article>
-</div>
-<p class="tier">そのほか、新しい順</p>
-<div class="grid rest">
-<article class="item reveal" style="--r:-4deg;--d:0.25s"><span class="no" aria-hidden="true">No.03</span>
-<img class="st" src="img/st-nihonshi-nengo-image.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/nihonshi-nengo-image.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>日本史年号150</h3><p class="meta"><span>学習</span> ・ <span>2026.10</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
+<article class="card reveal" style="--r:-4deg;--d:0.16s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6818533560" target="_blank" rel="noopener" aria-label="日本史年号150 を App Store で見る"><img src="img/ss-nihonshi-nengo-image.webp" alt="日本史年号150 の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-nihonshi-nengo-image.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/nihonshi-nengo-image.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>日本史年号150</h3><p class="meta"><span>学習</span> ・ <span>無料／買い切り ¥600</span></p></div></div>
 <p class="desc">日本史の年号150件を、出来事の挿絵と語呂合わせで確認できる学習アプリ。広告は表示されません。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6818533560" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/nihonshi-nengo-image/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6818533560" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/nihonshi-nengo-image/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:9deg;--d:0.05s"><span class="no" aria-hidden="true">No.04</span>
-<img class="st" src="img/st-yoji-jukugo-image.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/yoji-jukugo-image.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>四字熟語100</h3><p class="meta"><span>学習</span> ・ <span>2026.10</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:9deg;--d:0.24s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6815926622" target="_blank" rel="noopener" aria-label="四字熟語100 を App Store で見る"><img src="img/ss-yoji-jukugo-image.webp" alt="四字熟語100 の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-yoji-jukugo-image.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/yoji-jukugo-image.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>四字熟語100</h3><p class="meta"><span>学習</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">四字熟語100語を、1語1枚の挿絵と意味・例文で覚える学習アプリ。広告は表示されません。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6815926622" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/yoji-jukugo-image/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6815926622" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/yoji-jukugo-image/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:-10deg;--d:0.15s"><span class="no" aria-hidden="true">No.05</span>
-<img class="st" src="img/st-yomikikase.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/yomikikase.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>ぴーちくとぱーちく</h3><p class="meta"><span>絵本</span> ・ <span>2026.06</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:-10deg;--d:0.00s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6779433300" target="_blank" rel="noopener" aria-label="ぴーちくとぱーちく を App Store で見る"><img src="img/ss-yomikikase.webp" alt="ぴーちくとぱーちく の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-yomikikase.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/yomikikase.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>ぴーちくとぱーちく</h3><p class="meta"><span>絵本</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">創作絵本50冊を音声の読み上げで楽しめる、おやすみ前の読み聞かせアプリ。広告なしです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6779433300" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/yomikikase/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6779433300" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/yomikikase/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:5deg;--d:0.25s"><span class="no" aria-hidden="true">No.06</span>
-<img class="st" src="img/st-shirowalk.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/shirowalk.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>城ウォーク</h3><p class="meta"><span>ゲーム</span> ・ <span>2026.06</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:5deg;--d:0.08s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6772928347" target="_blank" rel="noopener" aria-label="城ウォーク を App Store で見る"><img src="img/ss-shirowalk.webp" alt="城ウォーク の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-shirowalk.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/shirowalk.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>城ウォーク</h3><p class="meta"><span>ゲーム</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">毎日の歩数で城が育つ、全国47城のコレクション型歩数ゲーム。広告なし、ガチャなしです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772928347" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/shirowalk/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772928347" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/shirowalk/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:-6deg;--d:0.05s"><span class="no" aria-hidden="true">No.07</span>
-<img class="st" src="img/st-tabiphrase.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/tabiphrase.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>TabiPhrase</h3><p class="meta"><span>旅行</span> ・ <span>2026.05</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:-6deg;--d:0.16s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6772008357" target="_blank" rel="noopener" aria-label="TabiPhrase を App Store で見る"><img src="img/ss-tabiphrase.webp" alt="TabiPhrase の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-tabiphrase.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/tabiphrase.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>TabiPhrase</h3><p class="meta"><span>旅行</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">8シーン320フレーズの旅行会話を、英語など4言語でオフライン収録。相手の返答つきです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772008357" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/tabiphrase/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6772008357" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/tabiphrase/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:8deg;--d:0.15s"><span class="no" aria-hidden="true">No.08</span>
-<img class="st" src="img/st-eitango-image.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/eitango-image.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>英熟語300</h3><p class="meta"><span>学習</span> ・ <span>2026.05</span> ・ <span>無料／買い切り ¥900</span></p></div></div>
+<article class="card reveal" style="--r:8deg;--d:0.24s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6767985403" target="_blank" rel="noopener" aria-label="英熟語300 を App Store で見る"><img src="img/ss-eitango-image.webp" alt="英熟語300 の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-eitango-image.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/eitango-image.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>英熟語300</h3><p class="meta"><span>学習</span> ・ <span>無料／買い切り ¥900</span></p></div></div>
 <p class="desc">英熟語・多義語300シーンをAI生成の挿絵で覚える学習アプリ。広告なし、サブスクなしです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6767985403" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/eitango-image/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6767985403" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/eitango-image/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:-3deg;--d:0.25s"><span class="no" aria-hidden="true">No.09</span>
-<img class="st" src="img/st-otonagi.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/otonagi.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>音凪</h3><p class="meta"><span>睡眠</span> ・ <span>2026.05</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:-3deg;--d:0.00s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6766044501" target="_blank" rel="noopener" aria-label="音凪 を App Store で見る"><img src="img/ss-otonagi.webp" alt="音凪 の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-otonagi.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/otonagi.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>音凪</h3><p class="meta"><span>睡眠</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">環境音・BGM・ASMR 全128音源を重ねて再生できる音源アプリ。スリープタイマーつきです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766044501" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/otonagi/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766044501" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/otonagi/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:7deg;--d:0.05s"><span class="no" aria-hidden="true">No.10</span>
-<img class="st" src="img/st-kenmin-aruaru.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/kenmin-aruaru.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>県民あるある</h3><p class="meta"><span>暮らし</span> ・ <span>2026.05</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:7deg;--d:0.08s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6766053074" target="_blank" rel="noopener" aria-label="県民あるある を App Store で見る"><img src="img/ss-kenmin-aruaru.webp" alt="県民あるある の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-kenmin-aruaru.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/kenmin-aruaru.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>県民あるある</h3><p class="meta"><span>暮らし</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">47都道府県のご当地あるあるネタを約1,600件収録。2県分は無料で試せて、買い切りで全県が読めます。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766053074" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/kenmin-aruaru/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6766053074" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/kenmin-aruaru/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:-9deg;--d:0.15s"><span class="no" aria-hidden="true">No.11</span>
-<img class="st" src="img/st-shuchu-capsule.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/shuchu-capsule.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>集中カプセル</h3><p class="meta"><span>集中</span> ・ <span>2026.05</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:-9deg;--d:0.16s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6762497390" target="_blank" rel="noopener" aria-label="集中カプセル を App Store で見る"><img src="img/ss-shuchu-capsule.webp" alt="集中カプセル の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-shuchu-capsule.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/shuchu-capsule.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>集中カプセル</h3><p class="meta"><span>集中</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">選んだアプリを開く前に3秒立ち止まる時間をつくる、SNS・動画の見すぎ対策アプリです。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762497390" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/shuchu-capsule/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762497390" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/shuchu-capsule/">くわしく</a></div>
 </article>
-<article class="item reveal" style="--r:4deg;--d:0.25s"><span class="no" aria-hidden="true">No.12</span>
-<img class="st" src="img/st-kireilens.webp" alt="" width="76" height="76" loading="lazy">
-<div class="hd"><img class="ic" src="icons/kireilens.jpg" alt="" width="72" height="72" loading="lazy"><div><h3>KireiLens</h3><p class="meta"><span>旅行</span> ・ <span>2026.04</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
+<article class="card reveal" style="--r:4deg;--d:0.24s">
+<div class="stwrap"><a class="shot" href="https://apps.apple.com/jp/app/id6762537659" target="_blank" rel="noopener" aria-label="KireiLens を App Store で見る"><img src="img/ss-kireilens.webp" alt="KireiLens の画面" width="420" height="913" loading="lazy"></a>
+<img class="st" src="img/st-kireilens.webp" alt="" loading="lazy"></div>
+<div class="hd"><img class="ic" src="icons/kireilens.jpg" alt="" width="48" height="48" loading="lazy"><div><h3>KireiLens</h3><p class="meta"><span>旅行</span> ・ <span>無料（アプリ内課金あり）</span></p></div></div>
 <p class="desc">トイレの操作パネルをカメラで撮ると、各ボタンを8言語で解説。画像の処理は端末内で完結します。</p>
-<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762537659" target="_blank" rel="noopener">App Store で見る</a><a class="lp" href="https://hiroooo.github.io/kireilens/">くわしく</a></div>
+<div class="links"><a class="store" href="https://apps.apple.com/jp/app/id6762537659" target="_blank" rel="noopener">App Store で見る →</a><a class="lp" href="https://hiroooo.github.io/kireilens/">くわしく</a></div>
 </article>
-<aside class="next reveal" style="--d:0.35s" aria-label="これからのアプリ"><span class="no" aria-hidden="true">No.13</span><div class="next-in"><img src="img/hero.webp" alt="" width="1400" height="933" loading="lazy"><p class="maru">つぎの 1 本を、<br>いま工房で作っています。</p></div></aside>
-</div>
 </section>
 </div>
 <footer class="foot"><div class="wrap">
-<p class="sign maru"><img src="img/st-yomikikase.webp" alt="">ここまで見てくれて、ありがとうございます。</p>
-<p class="small"><span>© 2026 hiroooo</span><a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a></p>
+<span class="bye"><img src="img/st-yomikikase.webp" alt="">© 2026 hiroooo ・ おやすみなさい。</span>
+<a href="https://github.com/hiroooo" target="_blank" rel="noopener">GitHub</a>
 </div></footer>
 <script>
 document.body.classList.remove('no-js');
-if(document.fonts&&document.fonts.load){document.querySelectorAll('h3,.strip span').forEach(function(h){document.fonts.load('900 24px "Zen Maru Gothic"',h.textContent)})}
 (function(){
   var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var els=document.querySelectorAll('.reveal');
   if(reduce||!('IntersectionObserver' in window)){els.forEach(function(el){el.classList.add('in')});}
   else{var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}})},{rootMargin:'0px 0px -8% 0px'});els.forEach(function(el){io.observe(el)});}
-  var n=document.getElementById('count'),cnt=n.parentNode;
-  if(!reduce){var c=0;n.textContent='0';var t=setInterval(function(){c++;n.textContent=String(c);if(c>=12){clearInterval(t);cnt.classList.add('pop');}},90);}
-  if(reduce)return;
-  var fl=document.querySelectorAll('.art .fl'),art=document.querySelector('.art'),main=document.querySelector('.art .main');
-  var ul=document.querySelector('.strip ul'),anim=ul.getAnimations&&ul.getAnimations()[0];
-  var lastY=scrollY,rate=1,ticking=false;
-  function frame(){
-    ticking=false;
-    var y=scrollY,v=y-lastY;lastY=y;
-    if(y<900){fl.forEach(function(el,i){el.style.translate='0 '+(-y*(0.05+i*0.04)).toFixed(1)+'px'});}
-    if(anim){rate+=(Math.min(6,1+Math.abs(v)*0.15)-rate)*0.25;anim.updatePlaybackRate(rate);if(Math.abs(v)>0.5||rate>1.02){requestAnimationFrame(frame);ticking=true;}else{anim.updatePlaybackRate(1);}}
-  }
-  addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(frame);}},{passive:true});
-  if(matchMedia('(pointer:fine)').matches){
-    art.addEventListener('pointermove',function(e){var r=art.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-      main.style.rotate=(x*2).toFixed(2)+'deg';fl.forEach(function(el,i){el.style.marginLeft=(x*(14+i*8)).toFixed(1)+'px';el.style.marginTop=(y*(10+i*6)).toFixed(1)+'px'});});
-    art.addEventListener('pointerleave',function(){main.style.rotate='';fl.forEach(function(el){el.style.marginLeft='';el.style.marginTop=''})});
-  }
+  var n=document.getElementById('count');
+  if(!reduce){var c=0;n.textContent='0';var t=setInterval(function(){c++;n.textContent=String(c);if(c>=12)clearInterval(t);},90);}
 })();
 </script>
 </body>
